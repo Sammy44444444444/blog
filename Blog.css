@@ -1,0 +1,158 @@
+:root{
+  --primary:#003366;
+  --muted:#f4f6f8;
+  --card-bg:#ffffff;
+  --radius:8px;
+  --gap:16px;
+  --max-width:1000px;
+  --accent:#0055aa;
+  --text:#222;
+}
+
+*{
+  box-sizing:border-box;
+}
+
+body {
+  font-family: Georgia, serif;
+  margin: 0;
+  padding: 0;
+  background: url("pang-yuhao-_kd5cxwZOK4-unsplash.jpg") no-repeat center center fixed;
+  background-size: cover;
+  color: #333;
+}
+
+
+/* Container helper */
+.container{
+  max-width:var(--max-width);
+  margin:0 auto;
+  padding:0 16px;
+}
+
+/* Header */
+header{
+  background:var(--primary);
+  color:#fff;
+}
+.header-inner{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px;
+  padding:18px;
+}
+.site-title{
+  margin:0;
+  font-size:1.4rem;
+}
+.nav-list{
+  list-style:none;
+  margin:0;
+  padding:0;
+  display:flex;
+  gap:12px;
+}
+.nav-list a{
+  color:#fff;
+  text-decoration:none;
+  font-weight:600;
+}
+.nav-list a:hover{
+  text-decoration:underline;
+}
+
+/* Main cards / sections */
+main{
+  padding:24px 0;
+}
+.card{
+  background:var(--card-bg);
+  border-radius:var(--radius);
+  box-shadow:0 2px 8px rgba(0,0,0,0.06);
+  margin:var(--gap) auto;
+  padding:20px;
+  max-width:var(--max-width);
+}
+
+/* Grid for profiles */
+.grid{
+  display:grid;
+  gap:16px;
+}
+.teachers-grid,
+.students-grid{
+  grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+}
+
+/* Profile card */
+.profile{
+  padding:12px;
+  border-radius:6px;
+  background:#fff;
+  border:1px solid #eee;
+}
+.profile h3{
+  margin:0 0 6px;
+}
+.role{
+  font-weight:600;
+  color:var(--primary);
+  margin-bottom:8px;
+}
+
+/* Form styles */
+form label{
+  display:block;
+  font-weight:600;
+  margin-top:8px;
+}
+form input,
+form select,
+form textarea{
+  width:100%;
+  padding:8px;
+  margin-top:6px;
+  border:1px solid #ccc;
+  border-radius:6px;
+}
+form button{
+  margin-top:12px;
+  background:var(--primary);
+  color:#fff;
+  border:none;
+  padding:10px 14px;
+  border-radius:6px;
+  cursor:pointer;
+}
+form button:hover{
+  background:var(--accent);
+}
+
+/* Footer */
+footer{
+  background:var(--primary);
+  color:#fff;
+  padding:12px;
+  text-align:center;
+}
+
+/* Responsive small tweak */
+@media (max-width:520px){
+  .header-inner{
+    flex-direction:column;
+    align-items:flex-start;
+  }
+  .nav-list{
+    flex-wrap:wrap;
+  }
+}
+
+/* Images inside cards (teachers, students, etc.) */
+.card img {
+  max-width: 100%;   /* ensures image never goes wider than its parent */
+  height: auto;      /* keeps correct proportions */
+  border-radius: 6px; /* optional: rounded corners */
+  display: block;
+  margin: 10px auto; /* centers the image */
+}
